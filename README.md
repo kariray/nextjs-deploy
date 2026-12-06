@@ -1,36 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# nextjs-deploy
 
-## Getting Started
+https://ja.kariunote.com/nginx-nextjs-deploy/ の記事で使うサンプルリポジトリです。
 
-First, run the development server:
+## ページ一覧
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- `/ssr-test`: リクエストのたびにサーバーで描画されているかを確認するページです。アクセスするたびにサーバー時刻が変わります。
+- `/env-test`: 環境変数がいつ反映されるかを確認するページです。`ENV_MESSAGE` と `NEXT_PUBLIC_APP_NAME` を表示します。
+- `/api/health`: ヘルスチェック用のエンドポイントです。`{"status":"ok","time":"..."}` を返します。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 環境変数
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`.env.example` をひな形として使ってください。
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 変数                   | 値が決まるタイミング  | 値を変えたとき     |
+| ---------------------- | --------------------- | ------------------ |
+| `ENV_MESSAGE`          | サーバーの起動時      | 再起動で反映       |
+| `NEXT_PUBLIC_APP_NAME` | `next build` の実行時 | ビルドし直しが必要 |
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`NEXT_PUBLIC_` で始まる変数はブラウザに公開されます。秘密の値は入れないでください。
